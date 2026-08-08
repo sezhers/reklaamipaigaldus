@@ -14,12 +14,12 @@
 
 export const brand = {
   // ── Site Identity ──────────────────────────────────────────────────────────
-  name: 'Small Business Starter',
-  tagline: 'Professional service you can trust.',
+  name: 'Reklaamipaigaldus',
+  tagline: 'Reklaamide tootmine ja paigaldus üle Eesti.',
   description:
-    'A fast, mobile-first small-business website template built with Astro 6 and Tailwind v4. Fully customisable for any trade or service business.',
-  url: 'https://example.com',
-  locale: 'en_US',
+    'Juba 9 aastat reklaamide tootmist ja kvaliteetseid paigaldusi. Kleebised, sildid, laiformaattrükk ja sõidukite kilepakendus Tallinnas ja üle Eesti.',
+  url: 'https://www.reklaamipaigaldus.ee',
+  locale: 'et_EE',
 
   // ── Fonts ──────────────────────────────────────────────────────────────────
   // To swap fonts: change the `name` values here AND update astro.config.mjs

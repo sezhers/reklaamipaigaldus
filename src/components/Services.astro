@@ -22,16 +22,16 @@ const icons = [
 ];
 
 const {
-  topper = 'What We Do',
-  heading = 'Our Services',
-  description = 'From routine maintenance to complex projects, we deliver quality workmanship with honest pricing.',
+  topper = 'Mida me teeme',
+  heading = 'Meie teenused',
+  description = 'Reklaamide tootmisest paigalduseni — kõik ühe ettevõtte käe alt, üle Eesti.',
   services = [
-    { title: 'General Repairs',      description: 'Reliable fixes for plumbing, electrical, drywall, and more — done right the first time.', href: '/services' },
-    { title: 'Installations',        description: 'Professional installation of fixtures, appliances, and systems with clean, code-compliant results.', href: '/services' },
-    { title: 'Inspections',          description: 'Thorough property inspections to catch issues before they become costly problems.', href: '/services' },
-    { title: 'Remodeling',           description: 'Transform kitchens, bathrooms, and living spaces with expert craftsmanship and attention to detail.', href: '/services' },
-    { title: 'Emergency Service',    description: '24/7 emergency response when you need help fast — we\'re just a phone call away.', href: '/services' },
-    { title: 'Maintenance Plans',    description: 'Scheduled preventive maintenance to protect your property and avoid surprise repair bills.', href: '/services' },
+    { title: 'Reklaamide tootmine',   description: 'Laiformaattrükk, kleebiste plotterlõikus, fotode printimine ning siltide ja viitade tootmine.', href: '/teenused' },
+    { title: 'Kleebiste lamineerimine', description: 'Kleebiste lamineerimine kestvuse ja vastupidavuse tagamiseks.', href: '/teenused' },
+    { title: 'Reklaamide paigaldus',  description: 'Kleebiste ning siltide/viitade professionaalne paigaldus, hooldus ja eemaldamine.', href: '/teenused' },
+    { title: 'Sõidukite kiletamine',  description: 'Sõidukite täis- ja osaline ülekiletamine — üle 200 värvitooni, 3M ja Avery Dennison materjalid.', href: '/soidukite-kleepimine' },
+    { title: 'Firmalogode paigaldus', description: 'Firma- ja disainlahenduste kleepimine sõidukitele ning pindadele.', href: '/teenused' },
+    { title: 'Dekoratiivkilede paigaldus', description: 'Dekoratiivkilede paigaldus akendele, pindadele ja sisustuselementidele.', href: '/teenused' },
   ],
 } = Astro.props;
 ---
@@ -48,8 +48,8 @@ const {
       {services.map((service, i) => (
         <li>
           <a
-            href={service.href || '/services'}
-            aria-label={`Learn more about ${service.title}`}
+            href={service.href || '/teenused'}
+            aria-label={`Loe lähemalt: ${service.title}`}
             class="group flex h-full cursor-pointer flex-col rounded-lg border border-border bg-background p-6 shadow-sm transition-shadow duration-200 hover:shadow-md"
           >
             <div class="mb-4 flex size-12 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-fg">
@@ -58,8 +58,8 @@ const {
             <h3 class="font-heading text-h3 font-semibold text-text">{service.title}</h3>
             <p class="mt-2 flex-1 text-sm leading-relaxed text-text-muted">{service.description}</p>
             <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary transition-colors group-hover:text-accent">
-              Learn more
-              <span class="sr-only"> about {service.title}</span>
+              Loe lähemalt
+              <span class="sr-only"> teenuse kohta: {service.title}</span>
               <svg class="size-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
               </svg>

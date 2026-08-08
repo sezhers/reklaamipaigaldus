@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Banner from '../components/Banner.astro';
+import CTA from '../components/CTA.astro';
+import { brand } from '../config/brand';
+import { client } from '../data/client';
+---
+
+<BaseLayout
+  title="Hinnangud"
+  description={`Loe ${brand.name} kohta tagasisidet ja jäta oma hinnang.`}
+>
+  <Header slot="header" />
+
+  <Banner title="Kliendihinnangud" />
+
+  <section class="py-section">
+    <div class="mx-auto max-w-site px-4 text-center sm:px-6">
+      <div class="mx-auto mb-10 max-w-2xl">
+        <h2 class="font-heading text-h2 font-bold uppercase text-text">Meie hinnangud</h2>
+        <p class="mt-3 text-text-muted leading-relaxed">
+          Meil pole veel siin lehel avaldatud kliendihinnanguid. Vaata meie tehtud töid ja senist tagasisidet meie Facebooki lehel.
+        </p>
+      </div>
+
+      <a
+        href={client.socials.facebook}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex min-h-[44px] items-center justify-center rounded-md bg-primary px-8 py-3 text-base font-bold text-primary-fg shadow-sm transition-opacity hover:opacity-90"
+      >
+        Vaata Facebookis
+      </a>
+    </div>
+  </section>
+
+  <CTA />
+
+  <Footer slot="footer" />
+</BaseLayout>
