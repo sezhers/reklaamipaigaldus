@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Banner from '../components/Banner.astro';
+import CTA from '../components/CTA.astro';
+import { Image } from 'astro:assets';
+import { brand } from '../config/brand';
+import aboutImage from '../assets/images/about/reklaamipaigaldus-oma-kaubik.jpg';
+import workImg1 from '../assets/images/gallery/vw-golf-kilepakendus.jpg';
+import workImg2 from '../assets/images/gallery/kfc-fassaadireklaam-paigaldus.jpg';
+import workImg3 from '../assets/images/gallery/subaru-ralliauto-kilepakendus.jpg';
+
+const workAreas = [
+  { title: 'Sõidukite kiletamine', description: 'Täis- ja osaline ülekiletamine, firmalogode ja disainlahenduste paigaldus.', image: workImg1 },
+  { title: 'Sildid ja fassaadireklaam', description: 'Siltide, viitade ja fassaadireklaamide tootmine ning paigaldus.', image: workImg2 },
+  { title: 'Kleebised ja eritellimused', description: 'Kleebiste plotterlõikus, lamineerimine ja eritellimusel disainlahendused.', image: workImg3 },
+];
+---
+
+<BaseLayout title="Meist" description={`Loe lähemalt ${brand.name} kohta — meie lugu ja töövaldkonnad.`}>
+  <Header slot="header" />
+
+  <Banner title="Meist" />
+
+  <!-- Story -->
+  <section class="py-section">
+    <div class="mx-auto grid max-w-site grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:gap-14">
+      <div class="overflow-hidden rounded-lg shadow-lg">
+        <Image
+          src={aboutImage}
+          alt="Reklaamipaigalduse enda kaubik kameeleon-kilega"
+          width={800}
+          height={600}
+          loading="lazy"
+          class="size-full object-cover"
+        />
+      </div>
+      <div class="space-y-5">
+        <span class="text-topper font-bold uppercase tracking-widest text-accent">Meie lugu</span>
+        <h2 class="font-heading text-h2 font-bold uppercase text-text">Usaldusväärsus ja kvaliteet</h2>
+        <p class="text-text-muted leading-relaxed">
+          Reklaamipaigaldus OÜ toodab ja paigaldab reklaame üle Eesti juba 9 aastat. Alustasime kleebiste ja siltide tootmisest ning oleme kasvanud ettevõtteks, kes teeb ise kõik tootmisest paigalduseni — laiformaattrükist sõidukite täieliku kilepakenduseni.
+        </p>
+        <p class="text-text-muted leading-relaxed">
+          Kasutame ainult kvaliteetseid materjale — 3M ja Avery Dennison — ja seisame iga töö taga, olgu tegu ühe kleebise või terve sõidukipargi kiletamisega.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work areas -->
+  <section class="bg-surface py-section">
+    <div class="mx-auto max-w-site px-4 sm:px-6">
+      <div class="mx-auto mb-10 max-w-2xl text-center">
+        <span class="text-topper font-bold uppercase tracking-widest text-accent">Meie töö</span>
+        <h2 class="mt-2 font-heading text-h2 font-bold uppercase text-text">Peamised töövaldkonnad</h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {workAreas.map(({ title, description, image }) => (
+          <div class="overflow-hidden rounded-lg bg-background shadow-sm">
+            <Image
+              src={image}
+              alt={title}
+              width={400}
+              height={400}
+              loading="lazy"
+              class="aspect-square w-full object-cover"
+            />
+            <div class="p-5">
+              <h3 class="font-heading text-lg font-semibold text-text">{title}</h3>
+              <p class="text-sm text-text-muted">{description}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+
+  <Footer slot="footer" />
+</BaseLayout>

@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Banner from '../components/Banner.astro';
+import CTA from '../components/CTA.astro';
+import { Image } from 'astro:assets';
+import { brand } from '../config/brand';
+import heroImg from '../assets/images/gallery/bmw-matt-kilepakendus.jpg';
+import img2 from '../assets/images/gallery/skoda-kameeleon-kilepakendus.jpg';
+import img3 from '../assets/images/gallery/lexus-roosekuld-kilepakendus-tagaosa.jpg';
+
+const benefits = [
+  'Täpselt selline värvilahendus, nagu sina soovid — üle 200 värvitooni',
+  'Sõiduk kilega kaetud vaid 3 päevaga',
+  'Suurepärane kaitse tolmu, soola ja ilmastikuolude vastu',
+  'Kaitseb algupärast värvi kriimustumise, kulumise ja tuhmumise eest',
+  'Kile on võimalik eemaldada mõne tunniga, algupärane värv jääb alles',
+  'Kasutame 3M ja Avery Dennisoni ülekiletamiseks mõeldud materjale',
+];
+---
+
+<BaseLayout
+  title="Sõidukite kiletamine"
+  description={`Sõidukite täis- ja osaline ülekiletamine ${brand.name}-lt. Üle 200 värvitooni, 3M ja Avery Dennison materjalid, valmis 3 päevaga.`}
+>
+  <Header slot="header" />
+
+  <Banner title="Sõidukite kiletamine" />
+
+  <section class="py-section">
+    <div class="mx-auto grid max-w-site grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:gap-14">
+      <div class="order-2 space-y-5 lg:order-1">
+        <span class="text-topper font-bold uppercase tracking-widest text-accent">Kiletatud auto eelised</span>
+        <h2 class="font-heading text-h2 font-bold uppercase text-text">
+          Tahad punast autot, aga automüüja ütles, et saad 4 kuu pärast?
+        </h2>
+        <p class="text-lead text-text-muted leading-relaxed">Meie teeme 3 päevaga!</p>
+        <p class="text-text-muted leading-relaxed">
+          Auto kilega katmine annab sulle täpselt sellise värvilahenduse nagu sina soovid. Kile paigaldatakse 3 päeva jooksul, millele eelneb põhjalik auto pesu, et tagada parim vastupidavus. Kile annab autovärvile suurepärase kaitse meie kliimas teedel oleva tolmu, soola ja muude ilmastikuolude vastu, kaitstes auto värvi kriimustumise, kulumise ning tuhmumise eest.
+        </p>
+        <p class="text-text-muted leading-relaxed">
+          Kilet on võimalik eemaldada mõne tunniga ning auto saab tagasi algupärase välimuse või saab katta uut värvi kilega. Kasutame ainult parimaid materjale — 3M ja Avery Dennisoni spetsiaalselt ülekiletamiseks mõeldud materjale. Värvivalikus on enam kui 200 värvitooni: matt, satiin, läikivad ning lisaks veel värvi muutvad materjalid.
+        </p>
+
+        <ul class="space-y-3 pt-2" role="list">
+          {benefits.map((benefit) => (
+            <li class="flex items-start gap-3">
+              <svg class="mt-0.5 size-5 shrink-0 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span class="text-text">{benefit}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div class="flex flex-col gap-3 pt-2 sm:flex-row">
+          <a
+            href="/kontakt"
+            class="inline-flex min-h-[44px] items-center justify-center rounded-md bg-accent px-6 py-3 text-base font-bold text-accent-fg shadow-sm transition-opacity hover:opacity-90"
+          >
+            Küsi tasuta pakkumist
+          </a>
+          <a
+            href="/tehtud-tood"
+            class="inline-flex min-h-[44px] items-center justify-center rounded-md border-2 border-primary px-6 py-3 text-base font-bold text-primary transition-colors hover:bg-primary hover:text-primary-fg"
+          >
+            Vaata meie tehtud töid
+          </a>
+        </div>
+      </div>
+
+      <div class="order-1 overflow-hidden rounded-lg shadow-xl lg:order-2">
+        <Image
+          src={heroImg}
+          alt="Sõiduki matt-sinine kilepakendus"
+          width={800}
+          height={600}
+          loading="eager"
+          class="size-full object-cover"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-surface py-section">
+    <div class="mx-auto grid max-w-site grid-cols-1 gap-4 px-4 sm:grid-cols-2 sm:px-6">
+      <div class="overflow-hidden rounded-lg shadow-sm">
+        <Image src={img2} alt="Kameeleon-efektiga sõiduki kilepakendus" width={700} height={525} loading="lazy" class="size-full object-cover" />
+      </div>
+      <div class="overflow-hidden rounded-lg shadow-sm">
+        <Image src={img3} alt="Roosekuldne sõiduki kilepakendus" width={700} height={525} loading="lazy" class="size-full object-cover" />
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+
+  <Footer slot="footer" />
+</BaseLayout>

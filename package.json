@@ -33,10 +33,13 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.1",
     "@tailwindcss/typography": "^0.5.19",
-    "@tailwindcss/vite": "^4.2.1",
+    "@tailwindcss/vite": "4.2.1",
     "astro": "^6.0.4",
     "astro-robots-txt": "^1.0.0",
-    "tailwindcss": "^4.2.1"
+    "tailwindcss": "4.2.1"
+  },
+  "overrides": {
+    "vite": "7.3.6"
   },
   "devDependencies": {
     "@playwright/test": "^1.58.2"
