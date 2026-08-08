@@ -1,3 +1,11 @@
+interface Env {
+  /** Cloudflare API token with "Email Sending: Edit" permission. Set via
+   *  `npx wrangler pages secret put CF_EMAIL_API_TOKEN --project-name=<project>`. */
+  CF_EMAIL_API_TOKEN: string;
+  /** Cloudflare account ID. Set as a plain (non-secret) Pages environment variable. */
+  CF_ACCOUNT_ID: string;
+}
+
 function escapeHtml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
@@ -30,20 +38,36 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   }
 
   try {
-    await env.EMAIL.send({
-      to: 'info@reklaamipaigaldus.ee',
-      from: { email: 'kontaktivorm@reklaamipaigaldus.ee', name: 'Reklaamipaigaldus kontaktivorm' },
-      replyTo: email,
-      subject: `Uus sõnum kontaktivormist — ${name}`,
-      text: `Nimi: ${name}\nE-post: ${email}\nTelefon: ${phone || '-'}\n\nSõnum:\n${message}`,
-      html: `
-        <p><strong>Nimi:</strong> ${escapeHtml(name)}</p>
-        <p><strong>E-post:</strong> ${escapeHtml(email)}</p>
-        <p><strong>Telefon:</strong> ${escapeHtml(phone || '-')}</p>
-        <p><strong>Sõnum:</strong></p>
-        <p>${escapeHtml(message).replace(/\n/g, '<br>')}</p>
-      `,
-    });
+    const response = await fetch(
+      `https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/email/sending/send`,
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${env.CF_EMAIL_API_TOKEN}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          to: 'info@reklaamipaigaldus.ee',
+          from: { address: 'kontaktivorm@reklaamipaigaldus.ee', name: 'Reklaamipaigaldus kontaktivorm' },
+          reply_to: email,
+          subject: `Uus sõnum kontaktivormist — ${name}`,
+          text: `Nimi: ${name}\nE-post: ${email}\nTelefon: ${phone || '-'}\n\nSõnum:\n${message}`,
+          html: `
+            <p><strong>Nimi:</strong> ${escapeHtml(name)}</p>
+            <p><strong>E-post:</strong> ${escapeHtml(email)}</p>
+            <p><strong>Telefon:</strong> ${escapeHtml(phone || '-')}</p>
+            <p><strong>Sõnum:</strong></p>
+            <p>${escapeHtml(message).replace(/\n/g, '<br>')}</p>
+          `,
+        }),
+      },
+    );
+
+    if (!response.ok) {
+      const body = await response.text();
+      console.error('Contact form email failed:', response.status, body);
+      return Response.redirect(new URL('/kontakt?error=1', redirectBase), 303);
+    }
   } catch (error) {
     console.error('Contact form email failed:', error);
     return Response.redirect(new URL('/kontakt?error=1', redirectBase), 303);
