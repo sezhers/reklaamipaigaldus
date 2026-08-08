@@ -20,6 +20,7 @@
   "engines": {
     "node": ">=22.12.0"
   },
+  "packageManager": "pnpm@11.18.0",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -28,7 +29,8 @@
     "test": "playwright test",
     "test:ui": "playwright test --ui",
     "test:perf": "playwright test tests/performance.spec.ts",
-    "test:report": "playwright show-report"
+    "test:report": "playwright show-report",
+    "cf-types": "wrangler types"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.1",
@@ -42,12 +44,15 @@
     "vite": "7.3.6"
   },
   "devDependencies": {
-    "@playwright/test": "^1.58.2"
+    "@cloudflare/workers-types": "^5.20260804.1",
+    "@playwright/test": "^1.58.2",
+    "wrangler": "^4.120.0"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
       "esbuild",
-      "sharp"
+      "sharp",
+      "workerd"
     ]
   }
 }

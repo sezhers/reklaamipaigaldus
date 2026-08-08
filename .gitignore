@@ -5,6 +5,10 @@ dist/
 # ── Astro generated types ─────────────────────────────────────────────────────
 .astro/
 
+# ── Wrangler generated types (regenerate with `pnpm run cf-types`) ────────────
+worker-configuration.d.ts
+.wrangler/
+
 # ── Dependencies ──────────────────────────────────────────────────────────────
 node_modules/
 
